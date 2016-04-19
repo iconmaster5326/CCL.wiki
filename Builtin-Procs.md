@@ -88,6 +88,21 @@ If it gets a string, it sets a variable with that name to this proc's input. If 
     }
 
 ### if
+
+**Input:** The input to the condition and the code block executed.
+
+**Argument 1:** The condition.
+
+**Argument 2:** The 'then' code block.
+
+**Argument 3:** (optionally) The 'else' code block.
+
+**Output:** The output of the code block's execution.
+
+This proc checks the first argument. If true, executes the first code block. If false, executes the other one (if provided).
+
+    if [3 | eq 5] {"Everything is broken." | print} {"All operations normal." | print} ;
+
 ### case
 ### call
 ### try
