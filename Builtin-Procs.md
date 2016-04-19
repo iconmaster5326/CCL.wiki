@@ -104,9 +104,63 @@ This proc checks the first argument. If true, executes the first code block. If 
     if [3 | eq 5] {"Everything is broken." | print} {"All operations normal." | print} ;
 
 ### case
+
+**Input:** The input to the conditions and the code block executed.
+
+**Arguments:** A series of pairs of code blocks, with an optional default code case.
+
+**Output:** The output of the code block's execution.
+
+For each pair of code blocks, it executes the first code block. If that block returned a truthy value, it executes the second code block and halts. Else, it checks the next pair. A lone code block at the end is treated as the default case. This functions as a switch/case mechanism.
+
+    100 | loop {
+    	add 1 | case
+    		{mod 3 | eq 0 | and [; mod 5 | eq 0]} {"FizzBuzz" | print}
+    		{mod 3 | eq 0} {"Fizz" | print}
+    		{mod 5 | eq 0} {"Buzz" | print}
+    		{print}
+    };
+
 ### call
+
+**Input:** The input to the proc to be called.
+
+**Argument 1:** A proc object (NOT proc name) to execute.
+
+**Argument 2:** (optionally) A list of positional arguments to the proc.
+
+**Argument 3:** (optionally) A map of flags to the proc. All keys must be strings.
+
+**Output:** The output of the proc's execution.
+
+This proc calls another proc, passing it the arguments and flags you provide it.
+
+    3 | call $add [list 5] [map] | print ;
+
 ### try
+
+**Input:** The input to the 'try' block.
+
+**Argument 1:** The 'try' code block.
+
+**Argument 2:** (optionally) The 'catch' code block.
+
+**Output:** The output of the block's execution.
+
+This proc executes the 'try' block, and if an error occurs, it stops execution of the block, and executes the 'catch' block, passing it the error message.
+
+    3 | try { add [false] } { "OH NO, ERROR: $[]" | print } ;
+
 ### throw
+
+**Input:** The error message.
+
+**Output:** Nothing.
+
+This proc throws a custom error. Useful in conjunction with `try`.
+
+    "Hello, World" | throw ;
+
 ### repeat, recur
 ### while
 ### loop
