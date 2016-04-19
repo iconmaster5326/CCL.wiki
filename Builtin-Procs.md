@@ -42,8 +42,51 @@ This proc performs boolean negation. It returns false is the input is truthy, an
 
 ## Control Flow
 ### local
+
+**Input:** The value to store.
+
+**Argument 1:** The string of the variable name to store it in.
+
+**Output:** The input.
+
+This creates a local variable in the current scope with the name given.
+
+    3 | local x ;
+    $x | print ;
+
 ### var
+**Input:** The value to store.
+
+**Argument 1:** The string of the variable name to store it in.
+
+**Output:** The input.
+
+This assigns a value to an existing local variable in the closest scope. If no variable already exists, it works like `local`.
+
+    5 | local x ;
+    let { 3 | var x } ;
+    $x | print ;
+
 ### let
+
+**Input:** The input to the code block.
+
+**Arguments:** The variables to create in the new scope.
+
+**Argument n:** The code block to execute.
+
+**Output:** The output of the code block's execution.
+
+This takes in a list of variables and a single code block, and executes the code block, making those variables in that scope.
+
+If it gets a string, it sets a variable with that name to this proc's input. If it gets an argument declaration (see `arg`), it sets the variable to the value given there.
+
+    5 | let x [arg y 3] {
+        print;
+        $x | print;
+        $y | print;
+    }
+
 ### if
 ### case
 ### call
@@ -100,9 +143,3 @@ This proc performs boolean negation. It returns false is the input is truthy, an
 ### type
 ### to-num
 ### copy
-
-**Input:**
-
-**Argument 1:**
-
-**Output:**
