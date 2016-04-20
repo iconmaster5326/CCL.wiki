@@ -161,7 +161,42 @@ This proc throws a custom error. Useful in conjunction with `try`.
 
     "Hello, World" | throw ;
 
-### repeat, recur
+### repeat
+
+**Input:** The input to the code block on each execution.
+
+**Arguments:** zero or more variable definitions.
+
+**Argument n:** The code block to execute.
+
+**output:** The result of the last execution in the code block what was not created by `recur`.
+
+This proc executes a code block repeatedly. If the code block returns a value created by `recur`, it halts. Else, it takes the values given and assigns them to the variables defined in the order they are defined, loopinng again. This is similar to Clojure's loop/recur structure.
+
+    "BOOM!" | repeat [arg x 10] {
+        if [$x | neq 0] {
+            $x | print ;
+            recur [$x | sub 1]
+        }
+    } | print ;
+
+### recur
+
+**Input:** Any value.
+
+**Arguments:** zero or more values.
+
+**output:** A structure suitable for use with `repeat`.
+
+This command sets up the list of values to set the variables to in a `repeat` loop. See `repeat` for details.
+
+    "BOOM!" | repeat [arg x 10] {
+        if [$x | neq 0] {
+            $x | print ;
+            recur [$x | sub 1]
+        }
+    } | print ;
+
 ### while
 ### loop
 ## Data Type Initialization
