@@ -198,7 +198,40 @@ This command sets up the list of values to set the variables to in a `repeat` lo
     } | print ;
 
 ### while
+
+**Input:** The value initially given to the 'while' block.
+
+**Argument 1:** The 'while' code block.
+
+**Argument 2:** The 'do' code block.
+
+**Output:** The result of the last 'do' block.
+
+This proc creates a conditional looping structure. It does the following steps:
+
+1. Executes the 'while' block, giving it the result of the last 'do' block (or the input to this proc if it's the first time through).
+2. Checks the returned value of the 'while' block. If it's the constant false, it breaks execution, returning the result of the last 'do' block (or the input to this proc if it's the first time through).
+3. Executes the 'do' block, giving it the result of the last 'do' block (or the input to this proc if it's the first time through).
+4. Repeats steps 1-4.
+
+    0 | while {le 10} {
+        add 1 | print
+    } | "Final Value: $[]" | print ;
+
 ### loop
+
+**Input:** The number of times to iterate.
+
+**Argument 1:** The code block to execute.
+
+**Output:** A list composed of the result of each execution in series.
+
+This proc creates a ranged loop. It passes in a number between 0 and the input minus 1 for each execution of the block.
+
+    100 | loop {
+        print ;
+    }
+
 ## Data Type Initialization
 ### proc
 ### arg
