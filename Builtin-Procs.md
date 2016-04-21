@@ -214,9 +214,11 @@ This proc creates a conditional looping structure. It does the following steps:
 3. Executes the 'do' block, giving it the result of the last 'do' block (or the input to this proc if it's the first time through).
 4. Repeats steps 1-4.
 
+<pre>
     0 | while {le 10} {
         add 1 | print
     } | "Final Value: $[]" | print ;
+</pre>
 
 ### loop
 
