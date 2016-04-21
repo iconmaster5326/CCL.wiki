@@ -236,13 +236,108 @@ This proc creates a ranged loop. It passes in a number between 0 and the input m
 
 ## Data Type Initialization
 ### proc
+
+**Input:** Any value.
+
+**Arguments:** An (optional) name, followed by arguments, followed by code. See below.
+
+**Output:** The proc created.
+
+This proc creates a proc, assigning it to the variable name given (if given). It takes a string, then zero or more argument definitions, and then a code block. When executed, the input to the code block is the input to the proc, and the variables are assigned as defined. The proc returned, when called, returns the output of the code block. See `arg` for details.
+
+    proc test-proc [arg x] {
+        "Got $x" | print ;
+    } ;
+    
+    test-proc "Hello, World" ;
+
 ### arg
+
+**Input:** Any value.
+
+**Argument 1:** A name for the variable.
+
+**Argument 2:** (optionally) A default value for the variable.
+
+**Output:** The argument definition created.
+
+This creates an argument structure, suitable for procs like `proc` and `let`. If no default value is specified, it is the constant false.
+
+    proc test-proc [arg x "<nothing>"] {
+        "Got $x" | print ;
+    } ;
+    
+    test-proc ;
+    test-proc "Hello, World" ;
+    test-proc -x "Hello, World" ;
+
 ### flag
-### true
-### false
+
+**Input:** Any value.
+
+**Argument 1:** A name for the variable.
+
+**Argument 2:** (optionally) A default value for the variable.
+
+**Output:** The flag definition created.
+
+This proc is like `arg`, but it creates a non-positional argument.
+
+    proc test-proc [flag f] {
+        "-f = $f" | print ;
+    } ;
+    
+    test-proc ;
+    test-proc -f "Hello, World" ;
+
+### true, false
+
+**Input:** Any value.
+
+**Output:** The corresponding boolean constant.
+
+This proc discards its input, and returns either true or false.
+
+    true | if [] {"True is true."} {"UH OH"} | print ;
+
 ### list
+
+**Input:** Any value.
+
+**Arguments:** The values to put into the list.
+
+**Output:** A new list.
+
+This proc takes all of its arguments, and puts them into a new list, which it returns.
+
+    list 1 2 3 & print ;
+
 ### map
+
+**Input:** Any value.
+
+**Arguments:** The keys to put into the map.
+
+**Output:** A new map.
+
+This proc takes all of its arguments, and puts them into a new map, which it returns. See `key` for details.
+
+    map [key x 1] [key y 2] [key z 3] & "$[get-key]=$[get-value]" & print ;
+
 ### key
+
+**Input:** Any value.
+
+**Argument 1:** The key.
+
+**Argument 2:** The value.
+
+**Output:** A key definition suitable for use in `map`, `get-key`, etc.
+
+This proc takes a key and a value, and turns it into a key pair.
+
+    key k v | "$[get-key]=$[get-value]" | print ;
+
 ## Input/Output
 ### print
 ### input
